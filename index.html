@@ -8,6 +8,10 @@
 // Item wapas chalu karna:    | OFF  hata dein
 // Naya item:  kisi line ko copy karke naam aur rate badlein
 // Full/Half:  Naam | Full 180, Half 120
+// Pieces (poori category):  category ke neeche  PCS = Full 6, Half 4
+// Pieces (sirf ek item):  | PCS Full 10, Half 5
+// Pieces na dikhana ho:  | PCS none
+// Jald aane wala item (order nahi hoga):  | SOON   Chalu karna ho to SOON hata dein
 // Veg item:  | VEG        Naye item par badge:  | NEW
 // Nayi category:  [Category ka naam]  aur uske neeche items
 // NOTICE = ke aage likhi baat menu ke upar dikhegi (khaali = kuch nahi)
@@ -18,6 +22,7 @@ TABLES = 20
 NOTICE =
 
 [Starter]
+PCS = 6
 Seekh Kabab            | 30 per pc          | OFF
 Boti Kabab             | 30                 | OFF
 Malai Tikka            | 100
@@ -27,7 +32,12 @@ Chicken Angara         | 100
 Chicken 65             | Full 100, Half 50  | OFF
 Ginger Chicken         | Full 100, Half 50  | OFF
 
+[Special Handi]
+Special Mutton Handi   | Full 580, Half 300 | PCS Full 10, Half 5 | SOON
+Chicken Handi          | Full 460, Half 240 | PCS Full 12, Half 6 | SOON
+
 [Gravy]
+PCS = Full 6, Half 4
 Butter Chicken         | Full 180, Half 120
 Chicken Haryali        | Full 180, Half 120
 Chicken Masala         | Full 180, Half 120
@@ -42,8 +52,8 @@ Chicken Punjabi        | Full 180, Half 120
 Chicken Peshawari      | Full 180, Half 120
 Chicken Kadhai         | Full 180, Half 120
 AL-Laziz Spl. Chicken  | Full 180, Half 120
-Shahi Paneer           | Full 180, Half 120 | VEG
-Kaju Paneer            | Full 180, Half 120 | VEG
+Shahi Paneer           | Full 180, Half 120 | VEG | PCS none
+Kaju Paneer            | Full 180, Half 120 | VEG | PCS none
 Dal Fry                | 70                 | VEG | OFF
 
 [Bread / Rice]
@@ -171,6 +181,9 @@ h2:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--gol
 .row{display:flex;align-items:center;justify-content:space-between;padding:3px 0}
 .row+.row{margin-top:5px;padding-top:7px;border-top:1px dashed var(--border)}
 .price{margin-right:10px;font-size:14.5px;color:var(--gray)}
+.soon{padding:6px 11px;font-size:12px;background:var(--gold);color:var(--maroon-deep);white-space:nowrap}
+.wait{background:#f3ead6;border-style:dashed;border-color:var(--gold)}
+.price .pc{display:block;margin-top:1px;font-size:12px;font-weight:600;color:#6b5a3e}
 .price b{font-size:16px;color:var(--maroon)}
 .step{display:flex;align-items:center;flex:none}
 .step button{width:40px;height:40px;padding:0;border:1.5px solid var(--maroon);border-radius:10px;background:var(--ivory);color:var(--maroon);font-size:22px;font-weight:700;line-height:1;cursor:pointer;font-family:inherit}
@@ -353,23 +366,25 @@ select:focus,.box input:focus{outline:none;border-color:var(--maroon)}
 
   /* ---------- menu list padhna (upar wala hissa) ---------- */
   var cfg = { wa: "917388907339", tables: 20, notice: "" }, cats = [];
-  var FLAG = /^(off|band|veg|new)$/i;
-  function flag(it, w) { w = w.toLowerCase(); if (w === "off" || w === "band") it.off = true; else if (w === "veg") it.veg = true; else it.isNew = true; }
+  var FLAG = /^(off|band|veg|new|soon)$/i;
+  function flag(it, w) { w = w.toLowerCase(); if (w === "off" || w === "band") it.off = true; else if (w === "veg") it.veg = true; else if (w === "soon") it.soon = true; else it.isNew = true; }
   function setting(k, v) {
     if (k === "WHATSAPP") { var d = v.replace(/\D/g, ""); if (d.length === 10) d = "91" + d; if (d.length >= 11 && d.length <= 15) cfg.wa = d; }
     else if (k === "TABLES") { var n = parseInt(v, 10); if (n >= 1 && n <= 300) cfg.tables = n; }
     else cfg.notice = v;
   }
+  function pcs(t) { var o = {}; t.replace(/([a-z]*)\s*(\d+)/gi, function (m, l, n) { o[l.toLowerCase()] = n; }); return o; }
   function item(line) {
     var f = line.split("|"), name = f[0].trim(), spec = "", i, t;
     if (!name || f.length < 2) return null;
-    var it = { name: name, off: false, veg: false, isNew: false, vars: [] };
+    var it = { name: name, off: false, veg: false, isNew: false, vars: [], pcs: null };
     for (i = 1; i < f.length; i++) {
+      if (/^\s*pcs\b/i.test(f[i])) { it.pcs = pcs(f[i].replace(/^\s*pcs/i, "")); continue; }
       var words = f[i].trim().split(/[\s,]+/).filter(function (w) { return w; });
       if (words.length && words.every(function (w) { return FLAG.test(w); })) { words.forEach(function (w) { flag(it, w); }); continue; }
       if (!spec && /\d/.test(f[i])) spec = f[i];
     }
-    while ((t = spec.match(/\s+(off|band|veg|new)\s*$/i))) { flag(it, t[1]); spec = spec.slice(0, t.index); }
+    while ((t = spec.match(/\s+(off|band|veg|new|soon)\s*$/i))) { flag(it, t[1]); spec = spec.slice(0, t.index); }
     spec.replace(/\/-/g, " ").split(/[,;\/]/).forEach(function (p) {
       p = p.replace(/₹|\brs\.?|\binr\b/gi, " ");
       var m = p.match(/\d+(?:\.\d+)?/);
@@ -387,6 +402,7 @@ select:focus,.box input:focus{outline:none;border-color:var(--maroon)}
       if (!line || line.slice(0, 2) === "//") return;
       if ((m = line.match(/^(WHATSAPP|TABLES|NOTICE)\s*[=:]\s*(.*)$/i))) { setting(m[1].toUpperCase(), m[2].trim()); return; }
       if ((m = line.match(/^\[(.+)\]$/))) { cur = { name: m[1].trim(), items: [] }; cats.push(cur); return; }
+      if (cur && (m = line.match(/^PCS\s*[=:]\s*(.*)$/i))) { cur.pcs = pcs(m[1]); return; }
       var it = item(line);
       if (!it) { if (window.console) console.warn("Menu line samajh nahi aayi:", line); return; }
       if (!cur) { cur = { name: "Menu", items: [] }; cats.push(cur); }
@@ -408,7 +424,8 @@ select:focus,.box input:focus{outline:none;border-color:var(--maroon)}
         var card = el("div", "item"), nm = el("p", "name"), multi = it.vars.length > 1;
         nm.appendChild(el("span", "dot " + (it.veg ? "veg" : "nv")));
         nm.appendChild(el("span", "", it.name));
-        if (it.isNew) nm.appendChild(el("span", "new", "NEW"));
+        if (it.soon) card.className += " wait";
+        else if (it.isNew) nm.appendChild(el("span", "new", "NEW"));
         card.appendChild(nm);
         it.vars.forEach(function (v) {
           var key = it.name + "|" + v.label;
@@ -416,6 +433,8 @@ select:focus,.box input:focus{outline:none;border-color:var(--maroon)}
           var row = el("div", "row"), pr = el("span", "price");
           if (v.pre) { pr.appendChild(D.createTextNode(v.label + " ")); pr.appendChild(el("b", "", RS + fmt(v.price))); }
           else { pr.appendChild(el("b", "", RS + fmt(v.price))); if (v.label) pr.appendChild(D.createTextNode(" " + v.label)); }
+          var pc = (it.pcs || c.pcs || {})[v.label.toLowerCase()]; if (pc) pr.appendChild(el("small", "pc", pc + " pieces"));
+          if (it.soon) { row.appendChild(pr); if (v === it.vars[0]) row.appendChild(el("span", "new soon", "COMING SOON")); card.appendChild(row); return; }
           var st = el("div", "step");
           var minus = el("button", "", "−"); minus.type = "button"; minus.setAttribute("aria-label", r.msg + " kam karein");
           var inp = el("input"); inp.type = "text"; inp.value = "0"; inp.setAttribute("inputmode", "numeric"); inp.setAttribute("pattern", "[0-9]*");
