@@ -53,9 +53,23 @@ Plain Naan             | 10                 | VEG
 Plain Rice             | Full 30, Half 20   | VEG
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL-LAZIZ Food Park | Menu &amp; Order</title>
+<title>AL-LAZIZ Food Park, Mubarakpur | Menu &amp; Order</title>
 <meta name="theme-color" content="#1f0c0c">
-<meta name="description" content="AL-LAZIZ Food Park, Mubarakpur - Authentic Mughlai. Menu dekhein aur WhatsApp par order bhejein.">
+<meta name="description" content="AL-LAZIZ Food Park, Mubarakpur (Azamgarh) - Authentic Mughlai. Menu dekhein aur WhatsApp par order bhejein.">
+<link rel="canonical" href="https://allazizfood.in/">
+<link rel="icon" href="logo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AL-LAZIZ Food Park">
+<meta property="og:title" content="AL-LAZIZ Food Park, Mubarakpur | Menu &amp; Order">
+<meta property="og:description" content="Authentic Mughlai. Menu dekhein aur WhatsApp par order bhejein.">
+<meta property="og:url" content="https://allazizfood.in/">
+<meta property="og:image" content="https://allazizfood.in/logo.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"AL-LAZIZ Food Park","url":"https://allazizfood.in/","hasMenu":"https://allazizfood.in/",
+ "image":"https://allazizfood.in/logo.jpg","logo":"https://allazizfood.in/logo.jpg","servesCuisine":"Mughlai","telephone":"+91-7388907339",
+ "address":{"@type":"PostalAddress","streetAddress":"Mirza Complex (First Floor), Alinagar Chauraha","addressLocality":"Mubarakpur","addressRegion":"Uttar Pradesh","addressCountry":"IN"},
+ "sameAs":["https://www.instagram.com/al_laziz.fp/"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -205,6 +219,29 @@ select:focus,.box input:focus{outline:none;border-color:var(--maroon)}
 #toast{position:fixed;left:12px;right:12px;bottom:90px;z-index:120;display:none;max-width:520px;margin:0 auto;padding:13px 14px;border:1.5px solid var(--gold);border-radius:12px;
   background:#1f3d2a;color:#fff;text-align:center;font-size:15px;font-weight:700;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.45)}
 
+/* ---------- pasand (heart), popular, aapke liye ---------- */
+.name{padding-right:66px}
+.heart{position:absolute;top:8px;right:8px;display:flex;align-items:center;justify-content:center;gap:4px;height:30px;min-width:34px;padding:0 9px;border:1px solid var(--border);
+  border-radius:16px;background:#fff;color:#b5a585;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.heart svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}
+.heart.on{border-color:#f1bcc5;background:#fff0f2;color:#d6283f}
+.heart.on svg{fill:currentColor}
+.heart.pop svg{animation:pop .35s ease}
+.heart b:empty{display:none}
+.pop-tag{flex:none;margin-left:8px;padding:2px 7px;border-radius:6px;background:linear-gradient(135deg,#ff8a00,#e0302e);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+.item.flash{animation:flash 1.5s ease}
+.foryou{max-width:696px;margin:14px 12px 0;padding:12px;border:1.5px solid rgba(212,175,55,.5);border-radius:12px;background:linear-gradient(135deg,#2e0808 0%,#4a0d0d 100%);
+  color:var(--ivory);box-shadow:var(--shadow)}
+.foryou[hidden]{display:none}
+.fy-sec+.fy-sec{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(212,175,55,.35)}
+.fy-t{font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:.5px;color:var(--gold-l)}
+.fy-d{font-family:'Inter',system-ui,sans-serif;font-size:11.5px;font-weight:500;letter-spacing:0;color:#cdbf9f}
+.fy-list{margin:6px 0 10px;font-size:13.5px;line-height:1.5;color:var(--ivory)}
+.fy-btn{display:block;width:100%;padding:11px;border:1.5px solid var(--gold);border-radius:10px;background:var(--gold-l);color:var(--maroon-deep);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.fy-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.fy-chips button{padding:7px 12px;border:1px solid rgba(212,175,55,.5);border-radius:18px;background:rgba(212,175,55,.1);color:var(--gold-l);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes flash{0%,100%{box-shadow:var(--shadow)}25%,65%{box-shadow:0 0 0 3px var(--gold-l),0 0 22px rgba(244,217,118,.7)}}
 @keyframes steamRise{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:.75}100%{transform:translateY(-34px) scale(1.5);opacity:0}}
 @keyframes flick{0%{transform:scaleY(.85) scaleX(1.05) rotate(-2deg)}100%{transform:scaleY(1.15) scaleX(.92) rotate(2deg)}}
 @keyframes glow{0%{text-shadow:0 0 8px rgba(212,175,55,.25)}100%{text-shadow:0 0 18px rgba(244,217,118,.65)}}
@@ -213,7 +250,7 @@ select:focus,.box input:focus{outline:none;border-color:var(--maroon)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.steam,.flame,.sparkle,.cook-1,.dots span,.item,.box{animation:none}html{scroll-behavior:auto}}
-@media (min-width:760px){.cook,.how{margin-left:auto;margin-right:auto}.how{max-width:696px}}
+@media (min-width:760px){.cook,.how,.foryou{margin-left:auto;margin-right:auto}}
 </style>
 </head>
 <body>
@@ -253,8 +290,10 @@ select:focus,.box input:focus{outline:none;border-color:var(--maroon)}
     <li><i>2</i>Table number<br>chunein</li>
     <li><i>3</i>WhatsApp par<br>bhej dein</li>
   </ol>
-  <p class="tip">Zyada quantity? Beech wale number par tap karke likh dein, jaise 40.</p>
+  <p class="tip">Zyada quantity? Beech wale number par tap karke likh dein, jaise 40.<br>Dish par ♥ dabakar apni pasand save karein.</p>
 </div>
+
+<div id="foryou" class="foryou" hidden></div>
 
 <nav id="nav"></nav>
 <main id="menu"></main>
@@ -515,6 +554,153 @@ select:focus,.box input:focus{outline:none;border-color:var(--maroon)}
   }
   window.addEventListener("scroll", spy, { passive: true });
   spy();
+})();
+</script>
+<script>
+/* ---------- Pasand (♥), Aapke liye, Pichla order ---------- */
+(function () {
+  "use strict";
+  var D = document, H3 = 3 * 3600 * 1000;
+  var FB = { apiKey: "AIzaSyA1FWfheCjDVfFeuCXY6YIqkvmWj2_EcjM", authDomain: "al-laziz-food-park.firebaseapp.com",
+    databaseURL: "https://al-laziz-food-park-default-rtdb.firebaseio.com", projectId: "al-laziz-food-park",
+    storageBucket: "al-laziz-food-park.firebasestorage.app", messagingSenderId: "437008226866", appId: "1:437008226866:web:80662af8dcee0707637a2b" };
+  var SDK = ["https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js", "https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"];
+  var LIKES = "alz_likes_v1", PREV = "alz_prev_order_v1", SNAP = "alz_sending_v1", CART = "alz_cart_v2";
+  var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.3-4.4-9.6-9C.9 8.2 2.7 4.6 6.2 4.2c2.1-.2 3.9.9 5.8 3 1.9-2.1 3.7-3.2 5.8-3 3.5.4 5.3 4 3.8 7.3-2.3 4.6-9.6 9-9.6 9z"/></svg>';
+  function load(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+  function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function el(tag, cls, text) { var n = D.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "item"; }
+  function note(t) { var b = D.getElementById("toast"); b.textContent = t; b.style.display = "block"; clearTimeout(note.h); note.h = setTimeout(function () { b.style.display = "none"; }, 2600); }
+
+  var liked = load(LIKES) || {}, counts = {}, live = false, db = null, pend = {}, dishes = [];
+
+  /* har dish par ♥ button */
+  [].forEach.call(D.querySelectorAll("#menu .item"), function (card) {
+    var nm = card.querySelector(".name"), t = nm && nm.children[1];
+    if (!t) return;
+    var o = { card: card, nm: nm, name: t.textContent, id: slug(t.textContent) };
+    card.id = "dish-" + o.id;
+    o.btn = el("button", "heart"); o.btn.type = "button"; o.btn.innerHTML = HEART + "<b></b>"; o.cnt = o.btn.lastChild;
+    o.btn.setAttribute("aria-label", o.name + " pasand karein");
+    o.btn.onclick = function () { toggle(o); };
+    card.appendChild(o.btn);
+    dishes.push(o);
+  });
+
+  function paint() {
+    var top = !live ? [] : dishes.filter(function (o) { return (counts[o.id] || 0) >= 3; })
+      .sort(function (a, b) { return counts[b.id] - counts[a.id]; }).slice(0, 3).map(function (o) { return o.id; });
+    dishes.forEach(function (o) {
+      var on = !!liked[o.id], n = live ? Math.max(0, counts[o.id] || 0) : 0;
+      o.btn.classList.toggle("on", on);
+      o.cnt.textContent = n ? n : "";
+      o.btn.title = n ? n + (n === 1 ? " vyakti ko" : " logon ko") + " pasand hai" : "Pasand karein";
+      var tag = o.nm.querySelector(".pop-tag"), want = top.indexOf(o.id) >= 0;
+      if (want && !tag) o.nm.appendChild(el("span", "pop-tag", "🔥 Popular"));
+      if (!want && tag) o.nm.removeChild(tag);
+    });
+  }
+
+  function flush() {
+    if (!db) return;
+    Object.keys(pend).forEach(function (id) {
+      var d = pend[id]; delete pend[id];
+      if (d === 1 || d === -1) db.ref("dishLikes/" + id).set(firebase.database.ServerValue.increment(d)).catch(function () {});
+    });
+  }
+
+  function toggle(o) {
+    var on = !liked[o.id];
+    if (on) liked[o.id] = 1; else delete liked[o.id];
+    store(LIKES, liked);
+    if (live) counts[o.id] = Math.max(0, (counts[o.id] || 0) + (on ? 1 : -1));
+    pend[o.id] = (pend[o.id] || 0) + (on ? 1 : -1);
+    paint(); forYou(); flush();
+    o.btn.classList.remove("pop"); void o.btn.offsetWidth; if (on) o.btn.classList.add("pop");
+    note(on ? "♥ " + o.name + " aapki pasand mein jud gaya" : o.name + " pasand se hata diya");
+  }
+
+  /* aapke liye: pichla order + pasand */
+  var box = D.getElementById("foryou");
+  function split(key) { var i = key.lastIndexOf("|"); return { name: key.slice(0, i), label: key.slice(i + 1) }; }
+  function findInput(key) {
+    var k = split(key), want = k.label ? [k.name + " (" + k.label + ") quantity", k.name + " quantity"] : [k.name + " quantity"];
+    var all = D.querySelectorAll("#menu .step input");
+    for (var w = 0; w < want.length; w++) for (var i = 0; i < all.length; i++) if (all[i].getAttribute("aria-label") === want[w]) return all[i];
+    return null;
+  }
+  function goTo(o) {
+    var nav = D.getElementById("nav"), y = o.card.getBoundingClientRect().top + window.pageYOffset - nav.offsetHeight - 12;
+    window.scrollTo(0, y);
+    o.card.classList.remove("flash"); void o.card.offsetWidth; o.card.classList.add("flash");
+    setTimeout(function () { o.card.classList.remove("flash"); }, 1600);
+  }
+  function reorder() {
+    var p = load(PREV), miss = [];
+    if (!p || !p.items) return;
+    Object.keys(p.items).forEach(function (k) {
+      var n = parseInt(p.items[k], 10) || 0, inp = findInput(k);
+      if (!n) return;
+      if (!inp) { miss.push(split(k).name); return; }
+      inp.value = String(Math.min(999, n));
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    if (D.getElementById("bar").style.display === "block") D.getElementById("open").click();
+    if (miss.length) note("Ye item abhi menu mein nahi hai: " + miss.join(", "));
+  }
+  function forYou() {
+    var p = load(PREV), favs = dishes.filter(function (o) { return liked[o.id]; });
+    box.textContent = "";
+    if (p && p.items && Object.keys(p.items).length) {
+      var s1 = el("div", "fy-sec"), t1 = el("div", "fy-t", "🕘 Aapka pichla order ");
+      t1.appendChild(el("span", "fy-d", "(" + new Date(p.t).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) + ")"));
+      s1.appendChild(t1);
+      s1.appendChild(el("div", "fy-list", Object.keys(p.items).map(function (k) {
+        var inp = findInput(k), k2 = split(k);
+        var nm = inp ? inp.getAttribute("aria-label").replace(/ quantity$/, "") : k2.name + (k2.label ? " (" + k2.label + ")" : "");
+        return nm + " × " + p.items[k];
+      }).join(", ")));
+      var b = el("button", "fy-btn", "🔁 Wahi order dobara"); b.type = "button"; b.onclick = reorder;
+      s1.appendChild(b); box.appendChild(s1);
+    }
+    if (favs.length) {
+      var s2 = el("div", "fy-sec"), chips = el("div", "fy-chips");
+      s2.appendChild(el("div", "fy-t", "❤️ Aapki pasand"));
+      favs.forEach(function (o) { var c = el("button", "", o.name); c.type = "button"; c.onclick = function () { goTo(o); }; chips.appendChild(c); });
+      s2.appendChild(chips); box.appendChild(s2);
+    }
+    box.hidden = !box.firstChild;
+  }
+
+  /* bheja gaya order yaad rakhna ("Haan, bhej diya" ke baad) */
+  D.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target.closest("#send, #yes") : null;
+    if (!t) return;
+    if (t.id === "send") { var c = load(CART); if (c && c.items) store(SNAP, { t: Date.now(), items: c.items }); return; }
+    var s = load(SNAP), items = s && s.items && Date.now() - s.t < H3 ? s.items : ((load(CART) || {}).items || null);
+    if (items && Object.keys(items).length) {
+      var p = load(PREV), all = {};
+      if (p && p.items && Date.now() - p.t < H3) Object.keys(p.items).forEach(function (k) { all[k] = p.items[k]; });
+      Object.keys(items).forEach(function (k) { all[k] = Math.min(999, (all[k] || 0) + (parseInt(items[k], 10) || 0)); });
+      store(PREV, { t: Date.now(), items: all });
+    }
+    store(SNAP, null);
+    setTimeout(forYou, 0);
+  }, true);
+
+  /* sabke likes (Firebase) - page khulne ke baad load */
+  function js(src, cb) { var x = D.createElement("script"); x.src = src; x.async = true; x.onload = cb; D.head.appendChild(x); }
+  function startDb() {
+    try {
+      var app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FB), d = firebase.database(app);
+      d.ref("dishLikes").on("value", function (snap) { db = d; counts = snap.val() || {}; live = true; paint(); flush(); },
+        function () { db = null; live = false; paint(); try { d.goOffline(); } catch (e) {} });
+    } catch (e) { db = null; }
+  }
+  window.addEventListener("load", function () { setTimeout(function () { js(SDK[0], function () { js(SDK[1], startDb); }); }, 400); });
+
+  paint(); forYou();
 })();
 </script>
 </body>
